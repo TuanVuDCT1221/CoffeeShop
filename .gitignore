@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+*.user
+*.suo
+.env
+.env.*
+!.env.example
+TestResults/
+artifacts/
+*.log
+*.pfx
+*.pem

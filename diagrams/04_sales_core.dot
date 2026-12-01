@@ -1,0 +1,31 @@
+digraph {
+ graph [bgcolor="white" pad=0.18 nodesep=0.28 ranksep=0.5];
+ node [shape=box style="rounded,filled" fillcolor="#E8F3F0" color="#1E655D" fontname="DejaVu Sans" fontsize=13 margin="0.14,0.11"];
+ edge [color="#486362" fontname="DejaVu Sans" fontsize=10 arrowsize=0.7];
+rankdir=TB;
+node [shape=box];
+orders -> online_order_details [dir=both,arrowtail=tee,arrowhead=crow];
+orders -> bills [dir=both,arrowtail=tee,arrowhead=crow];
+bills -> bill_items [dir=both,arrowtail=tee,arrowhead=crow];
+order_items -> bill_items [dir=both,arrowtail=tee,arrowhead=crow];
+payments -> refunds [dir=both,arrowtail=tee,arrowhead=crow];
+dining_tables -> orders [dir=both,arrowtail=tee,arrowhead=crow];
+orders -> order_items [dir=both,arrowtail=tee,arrowhead=crow];
+orders -> payments [dir=both,arrowtail=tee,arrowhead=crow];
+orders -> kitchen_tickets [dir=both,arrowtail=tee,arrowhead=crow];
+kitchen_tickets -> kitchen_ticket_items [dir=both,arrowtail=tee,arrowhead=crow];
+order_items -> kitchen_ticket_items [dir=both,arrowtail=tee,arrowhead=crow];
+bills -> payments [dir=both,arrowtail=tee,arrowhead=crow];
+customers -> orders [dir=both,arrowtail=tee,arrowhead=crow];
+bill_items [label="bill_items"];
+bills [label="bills"];
+customers [label="customers"];
+dining_tables [label="dining_tables"];
+kitchen_ticket_items [label="kitchen_ticket_items"];
+kitchen_tickets [label="kitchen_tickets"];
+online_order_details [label="online_order_details"];
+order_items [label="order_items"];
+orders [label="orders"];
+payments [label="payments"];
+refunds [label="refunds"];
+}

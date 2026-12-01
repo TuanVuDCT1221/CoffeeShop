@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: coffee_shop_webapi
+      MYSQL_USER: coffee_app
+      MYSQL_PASSWORD: ${MYSQL_APP_PASSWORD:?Set MYSQL_APP_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - coffee_data:/var/lib/mysql
+      - ./01_schema_mysql8.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./02_demo_data.sql:/docker-entrypoint-initdb.d/02_demo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u coffee_app -e 'SELECT id FROM coffee_shop_webapi.categories LIMIT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  coffee_data:

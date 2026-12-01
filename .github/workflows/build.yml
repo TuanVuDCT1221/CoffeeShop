@@ -1,0 +1,34 @@
+name: build
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-only
+          MYSQL_DATABASE: coffee_shop_webapi
+          MYSQL_USER: coffee_app
+          MYSQL_PASSWORD: ci-test-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=30
+    env:
+      COFFEESHOP_TEST_CONNECTION: 'Server=127.0.0.1;Port=3306;Database=coffee_shop_webapi;User ID=coffee_app;Password=ci-test-only;SslMode=Preferred;'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - run: dotnet restore CoffeeShop.sln
+      - name: Initialize test database
+        run: |
+          docker exec -i -e MYSQL_PWD=ci-root-only ${{ job.services.mysql.id }} mysql -uroot < 01_schema_mysql8.sql
+          docker exec -i -e MYSQL_PWD=ci-root-only ${{ job.services.mysql.id }} mysql -uroot < 02_demo_data.sql
+          docker exec -i -e MYSQL_PWD=ci-root-only ${{ job.services.mysql.id }} mysql -uroot < 03_smoke_checks.sql
+      - run: dotnet test CoffeeShop.sln -c Release --no-restore

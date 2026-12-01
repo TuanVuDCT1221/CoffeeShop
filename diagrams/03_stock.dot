@@ -1,0 +1,16 @@
+digraph {
+ graph [bgcolor="white" pad=0.18 nodesep=0.28 ranksep=0.5];
+ node [shape=box style="rounded,filled" fillcolor="#E8F3F0" color="#1E655D" fontname="DejaVu Sans" fontsize=13 margin="0.14,0.11"];
+ edge [color="#486362" fontname="DejaVu Sans" fontsize=10 arrowsize=0.7];
+
+  input [label="Nhập hàng"]; batch [label="Mẻ sơ chế"]; ticket [label="Phiếu pha"]; count [label="Kiểm kê và điều chỉnh"];
+  canonical [label="Quy đổi và kiểm đơn vị gốc"]; lock [label="Khóa tồn và kiểm lượng"];
+  journal [label="Ghi sổ kho và cập nhật tồn"]; reject [label="Trả lỗi và rollback"];
+  dashboard [label="Đối chiếu tồn và cảnh báo"];
+  { rank=same; input; batch; ticket; count; }
+  input -> canonical [label="Nhập +"]; batch -> canonical [label="Đầu vào - / đầu ra +"];
+  ticket -> canonical [label="Xuất - / hoàn đủ điều kiện +"]; count -> canonical [label="Chênh lệch +/-"];
+  canonical -> lock; lock -> journal [label="Hợp lệ"]; lock -> reject [label="Thiếu / xung đột"];
+  journal -> dashboard;
+
+}

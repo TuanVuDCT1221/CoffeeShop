@@ -1,0 +1,31 @@
+digraph {
+ graph [bgcolor="white" pad=0.18 nodesep=0.28 ranksep=0.5];
+ node [shape=box style="rounded,filled" fillcolor="#E8F3F0" color="#1E655D" fontname="DejaVu Sans" fontsize=13 margin="0.14,0.11"];
+ edge [color="#486362" fontname="DejaVu Sans" fontsize=10 arrowsize=0.7];
+rankdir=TB;
+node [shape=box];
+ingredients -> prep_recipes [dir=both,arrowtail=tee,arrowhead=crow];
+prep_recipes -> prep_recipe_items [dir=both,arrowtail=tee,arrowhead=crow];
+ingredients -> prep_recipe_items [dir=both,arrowtail=tee,arrowhead=crow];
+prep_recipes -> prep_batches [dir=both,arrowtail=tee,arrowhead=crow];
+prep_batches -> prep_batch_inputs [dir=both,arrowtail=tee,arrowhead=crow];
+ingredients -> prep_batch_inputs [dir=both,arrowtail=tee,arrowhead=crow];
+units -> ingredients [dir=both,arrowtail=tee,arrowhead=crow];
+recipes -> recipe_items [dir=both,arrowtail=tee,arrowhead=crow];
+ingredients -> recipe_items [dir=both,arrowtail=tee,arrowhead=crow];
+ingredients -> stock_receipt_items [dir=both,arrowtail=tee,arrowhead=crow];
+ingredients -> stock_count_items [dir=both,arrowtail=tee,arrowhead=crow];
+ingredients -> inventory_transactions [dir=both,arrowtail=tee,arrowhead=crow];
+inventory_transactions -> inventory_transactions [dir=both,arrowtail=tee,arrowhead=crow];
+ingredients [label="ingredients"];
+inventory_transactions [label="inventory_transactions"];
+prep_batch_inputs [label="prep_batch_inputs"];
+prep_batches [label="prep_batches"];
+prep_recipe_items [label="prep_recipe_items"];
+prep_recipes [label="prep_recipes"];
+recipe_items [label="recipe_items"];
+recipes [label="recipes"];
+stock_count_items [label="stock_count_items"];
+stock_receipt_items [label="stock_receipt_items"];
+units [label="units"];
+}

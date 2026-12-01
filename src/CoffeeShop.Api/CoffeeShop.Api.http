@@ -1,0 +1,8 @@
+@CoffeeShop = http://localhost:5031
+GET {{CoffeeShop}}/health/live
+###
+GET {{CoffeeShop}}/health/ready
+###
+GET {{CoffeeShop}}/api/v1/menu/categories
+###
+GET {{CoffeeShop}}/openapi/v1.json

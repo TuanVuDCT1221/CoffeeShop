@@ -1,0 +1,12 @@
+digraph {
+ graph [bgcolor="white" pad=0.18 nodesep=0.28 ranksep=0.5];
+ node [shape=box style="rounded,filled" fillcolor="#E8F3F0" color="#1E655D" fontname="DejaVu Sans" fontsize=13 margin="0.14,0.11"];
+ edge [color="#486362" fontname="DejaVu Sans" fontsize=10 arrowsize=0.7];
+
+  customer [label="Web khách hàng"]; pos [label="POS và pha chế"]; admin [label="Web quản lý"];
+  api [label="ASP.NET Core Web API"]; db [label="MySQL 8"]; worker [label="Worker outbox"]; hub [label="SignalR Hub"];
+  { rank=same; customer; pos; admin; }
+  customer -> api [label="Menu và đơn"]; pos -> api [label="Order và thu tiền"]; admin -> api [label="Kho và quản trị"];
+  api -> db [label="Giao dịch"]; db -> worker [label="Sự kiện đã commit"]; worker -> hub; hub -> pos [label="Báo đơn và cập nhật" constraint=false];
+
+}

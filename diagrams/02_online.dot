@@ -1,0 +1,17 @@
+digraph {
+ graph [bgcolor="white" pad=0.18 nodesep=0.28 ranksep=0.5];
+ node [shape=box style="rounded,filled" fillcolor="#E8F3F0" color="#1E655D" fontname="DejaVu Sans" fontsize=13 margin="0.14,0.11"];
+ edge [color="#486362" fontname="DejaVu Sans" fontsize=10 arrowsize=0.7];
+
+  cart [label="Xác nhận giỏ"]; pending [label="Đơn chờ xác nhận"];
+  queue [label="SignalR báo POS"]; accept [label="Nhân viên nhận đơn"]; cancelled [label="Khách hủy / hết hạn / từ chối"];
+  validate [shape=diamond label="Đủ kho?"]; issue [label="Gửi phiếu và xuất kho"]; ready [label="Món sẵn sàng"];
+  pickup [label="Nhận tại quán"]; delivery [label="Giao nội bộ"]; failed [label="Giao thất bại"];
+  complete [label="Bàn giao và đủ tiền"];
+  cart -> pending -> queue -> accept -> validate;
+  pending -> cancelled; validate -> pending [label="Thiếu, chờ xử lý" constraint=false]; validate -> issue [label="Đủ"];
+  issue -> ready; ready -> pickup; ready -> delivery;
+  pickup -> complete; delivery -> complete [label="Thành công"]; delivery -> failed;
+  failed -> delivery [label="Giao lại" constraint=false]; failed -> cancelled [label="Quản lý hủy" constraint=false];
+
+}
