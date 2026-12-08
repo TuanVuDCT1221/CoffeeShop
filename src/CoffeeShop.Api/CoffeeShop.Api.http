@@ -1,0 +1,143 @@
+@baseUrl = http://localhost:5207
+@adminPassword = Admin123456!
+@token = REPLACE_WITH_ACCESS_TOKEN
+@orderId = 1
+@itemId = 1
+@version = 1
+
+### Login; copy accessToken into token above
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{ "userName": "admin", "password": "{{adminPassword}}" }
+
+### Current shift: 204 means no open shift
+GET {{baseUrl}}/api/shifts/current
+Authorization: Bearer {{token}}
+
+### Open only when no current shift
+POST {{baseUrl}}/api/shifts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "openingCash": 100000 }
+
+### Tables and their areas
+GET {{baseUrl}}/api/tables
+Authorization: Bearer {{token}}
+
+### Products
+GET {{baseUrl}}/api/products?page=1&pageSize=100
+Authorization: Bearer {{token}}
+
+### Create takeaway; copy id and version
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "orderType": "Takeaway" }
+
+### Add draft item; copy returned itemId and new order version
+POST {{baseUrl}}/api/orders/{{orderId}}/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "productId": 2, "quantity": 2, "note": "Ít đá", "expectedOrderVersion": {{version}} }
+
+### Send all drafts; stock is deducted here; copy new version after EVERY mutation
+POST {{baseUrl}}/api/orders/{{orderId}}/submit
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "expectedOrderVersion": {{version}} }
+
+### Pending -> Preparing
+PUT {{baseUrl}}/api/orders/{{orderId}}/items/{{itemId}}/preparation
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "Preparing", "expectedOrderVersion": {{version}} }
+
+### Preparing -> Done
+PUT {{baseUrl}}/api/orders/{{orderId}}/items/{{itemId}}/preparation
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "Done", "expectedOrderVersion": {{version}} }
+
+### Done -> Delivered; no-preparation products already Delivered after submit
+PUT {{baseUrl}}/api/orders/{{orderId}}/items/{{itemId}}/preparation
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "Delivered", "expectedOrderVersion": {{version}} }
+
+### Proforma preview
+GET {{baseUrl}}/api/orders/{{orderId}}/proforma
+Authorization: Bearer {{token}}
+
+### Mark printed; copy new version
+POST {{baseUrl}}/api/orders/{{orderId}}/proforma
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "expectedOrderVersion": {{version}} }
+
+### Pay: open shift and all items Delivered required
+POST {{baseUrl}}/api/orders/{{orderId}}/payment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "method": "Cash", "cashReceived": 100000, "expectedOrderVersion": {{version}} }
+
+### Paid receipt
+GET {{baseUrl}}/api/orders/{{orderId}}/receipt
+Authorization: Bearer {{token}}
+
+### Reports: replace date range for your demo
+GET {{baseUrl}}/api/reports/revenue?fromDate=2026-12-08&toDate=2026-12-08
+Authorization: Bearer {{token}}
+
+### Gộp bàn: cập nhật targetTableId và version hiện tại của cả hai đơn
+POST {{baseUrl}}/api/orders/{{orderId}}/merge
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "targetTableId": 2, "expectedOrderVersion": {{version}}, "expectedTargetOrderVersion": 1 }
+
+### Tách số lượng sang bàn trống; nếu bàn có đơn cần version của đơn nhận
+POST {{baseUrl}}/api/orders/{{orderId}}/split
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "targetTableId": 3, "expectedOrderVersion": {{version}}, "expectedTargetOrderVersion": null, "items": [{ "itemId": {{itemId}}, "quantity": 1 }] }
+
+
+### Tạo yêu cầu hủy một/nhiều món; lý do luôn bắt buộc
+POST {{baseUrl}}/api/orders/{{orderId}}/cancellation-requests
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "expectedOrderVersion": {{version}}, "reason": "Khách đổi món", "wholeOrder": false, "itemIds": [{{itemId}}] }
+
+### Hủy cả đơn: gửi yêu cầu tới bếp, chưa hủy ngay
+POST {{baseUrl}}/api/orders/{{orderId}}/cancellation-requests
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "expectedOrderVersion": {{version}}, "reason": "Khách rời quán", "wholeOrder": true }
+
+### Bếp xem hàng đợi và lịch sử
+GET {{baseUrl}}/api/cancellation-requests?status=Pending
+Authorization: Bearer {{token}}
+
+### Bếp phản hồi: thay 1 bằng id và version hiện tại của yêu cầu; approve false để từ chối
+POST {{baseUrl}}/api/cancellation-requests/1/review
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "expectedVersion": 1, "approve": true, "reason": "Bếp đồng ý dừng làm món" }
+
+### Thông báo riêng của tài khoản
+GET {{baseUrl}}/api/notifications
+Authorization: Bearer {{token}}

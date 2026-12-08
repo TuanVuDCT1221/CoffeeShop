@@ -1,0 +1,11 @@
+{
+  "name": "coffeeshop-browser-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node smoke.mjs",
+    "test:live": "node live-check.mjs",
+    "test:e2e": "pwsh -NoProfile -File run-e2e.ps1"
+  },
+  "devDependencies": { "playwright": "1.62.1" }
+}

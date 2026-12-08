@@ -1,0 +1,18 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+**/appsettings.Local.json
+TestResults/
+tmp/
+**/secrets.json
+**/node_modules/
+src/CoffeeShop.Api/wwwroot/uploads/
+**/.env
+**/.env.*
+!**/.env.example
+~$*
+*.log
+# Teaching/reference materials are kept locally, not published with source.
+lý thuyết/

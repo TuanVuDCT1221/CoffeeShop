@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>CoffeeShop-Student-Project</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Update="appsettings.Local.json" CopyToPublishDirectory="Never" />
+    <EmbeddedResource Include="../../database/03_registered_features.sql" Link="Data/03_registered_features.sql" />
+    <EmbeddedResource Include="../../database/demo-menu.json" Link="Data/demo-menu.json" />
+    <EmbeddedResource Include="../../database/04_order_changes.sql" Link="Data/04_order_changes.sql" />
+    <EmbeddedResource Include="../../database/05_kitchen_cancellations_images.sql" Link="Data/05_kitchen_cancellations_images.sql" />
+    <EmbeddedResource Include="../../database/06_remove_legacy_cancellation_codes.sql" Link="Data/06_remove_legacy_cancellation_codes.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.9" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.9" />
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9" PrivateAssets="all" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.3.1" />
+  </ItemGroup>
+
+</Project>

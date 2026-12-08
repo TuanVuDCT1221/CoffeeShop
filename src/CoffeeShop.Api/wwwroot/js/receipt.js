@@ -1,0 +1,28 @@
+import {showCancellationDetail} from './cancellations.js?v=20261208.6';
+import {orderAuditHtml} from './order-actions.js?v=20261208.6';
+import { api } from './api.js?v=20261208.6';
+import { esc, money, dateTime, shortCode, showModal, icon, badge, statusLabel, toast } from './ui.js?v=20261208.6';
+
+function receiptHtml(order, user) {
+  return `<article class="receipt"><header class="receipt-header"><h2>Mộc Coffee</h2><p>HÓA ĐƠN</p></header><dl><dt>Mã đơn</dt><dd>${esc(order.code)}</dd><dt>Phục vụ</dt><dd>${esc(order.tableName || 'Mang đi')}</dd><dt>Thanh toán lúc</dt><dd>${esc(dateTime(order.payment.paidAt))}</dd><dt>Người thu</dt><dd>${esc(order.payment.paidById === user.id ? user.fullName : order.payment.paidById)}</dd></dl><table class="detail-lines"><thead><tr><th>Món / Đơn giá</th><th>SL</th><th>Thành tiền</th></tr></thead><tbody>${order.items.filter(i=>i.preparationStatus!=='Cancelled').map(i => `<tr><td>${esc(i.name)}<span class="cell-sub">${money(i.unitPrice)}</span></td><td>${i.quantity}</td><td>${money(i.lineTotal)}</td></tr>`).join('')}</tbody></table><div class="detail-bottom"><span>Tổng thanh toán</span><span>${money(order.payment.amount)}</span></div><dl><dt>Phương thức</dt><dd>${order.payment.method === 'Cash' ? 'Tiền mặt' : 'Chuyển khoản'}</dd>${order.payment.method === 'Cash' ? `<dt>Khách đưa</dt><dd>${money(order.payment.cashReceived)}</dd><dt>Tiền thừa</dt><dd>${money(order.payment.changeAmount)}</dd>` : ''}</dl><footer class="receipt-foot">Cảm ơn bạn đã ghé Mộc.</footer></article>`;
+}
+export async function showReceipt(id, user) {
+  const order = await api(`/api/orders/${id}/receipt`);
+  const html = receiptHtml(order, user);
+  const dialog = showModal('Hóa đơn', `${html}<div class="receipt-actions"><button class="btn primary" type="button" id="print-receipt">${icon('print')}In hóa đơn</button></div>`, null);
+  dialog.querySelector('#print-receipt').onclick = () => {
+    toast('Đã in hóa đơn.');
+  };
+}
+export async function showProforma(id,user,onChanged){
+  let order=await api(`/api/orders/${id}/proforma`);
+  const html=o=>`<article class="receipt"><header class="receipt-header"><h2>Mộc Coffee</h2><p>PHIẾU TẠM TÍNH · CHƯA THANH TOÁN</p></header><dl><dt>Mã đơn</dt><dd>${esc(o.code)}</dd><dt>Phục vụ</dt><dd>${esc(o.tableName||'Mang đi')}</dd><dt>Lập lúc</dt><dd>${dateTime(o.proformaPrintedAt||new Date().toISOString())}</dd></dl><table class="detail-lines"><thead><tr><th>Món / Đơn giá</th><th>SL</th><th>Thành tiền</th></tr></thead><tbody>${o.items.filter(i=>i.preparationStatus!=='Cancelled').map(i=>`<tr><td>${esc(i.name)}<span class="cell-sub">${money(i.unitPrice)}</span></td><td>${i.quantity}</td><td>${money(i.lineTotal)}</td></tr>`).join('')}</tbody></table><div class="detail-bottom"><span>Tổng tạm tính</span><span>${money(o.total)}</span></div></article>`;
+  const dialog=showModal('Phiếu tạm tính',html(order)+`<div class="receipt-actions"><button class="btn primary" type="button" id="print-proforma">${icon('print')}In tạm tính</button></div>`,null);
+  dialog.querySelector('#print-proforma').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{order=await api(`/api/orders/${id}/proforma`,{method:'POST',body:{expectedOrderVersion:order.version}});const content=html(order);dialog.querySelector('.receipt').outerHTML=content;await onChanged?.(order);toast('Đã in phiếu tạm tính.');}catch(error){toast(error.status===409?'Đơn đã thay đổi. Đóng phiếu và mở lại để lấy số tiền mới nhất.':error.message,'error');}finally{b.disabled=false;}};
+}
+export function showDetail(order, { onOpen, onReceipt, context } = {}) {
+  const dialog = showModal(`Chi tiết đơn ${shortCode(order.code)}`, `<div class="detail-meta"><div><small>Phục vụ</small><span>${esc(order.tableName || 'Mang đi')}</span></div><div><small>Trạng thái</small>${badge(order.status)}</div><div><small>Giờ tạo đơn</small><span>${dateTime(order.createdAt)}</span></div><div><small>Số món</small><span>${order.items.filter(i=>i.preparationStatus!=='Cancelled').reduce((n, i) => n + i.quantity, 0)} món</span></div></div><table class="detail-lines"><thead><tr><th>Món</th><th>SL</th><th>Thành tiền</th></tr></thead><tbody>${order.items.filter(i=>i.preparationStatus!=='Cancelled').map(i => `<tr><td>${esc(i.name)}<span class="cell-sub">${money(i.unitPrice)} · ${statusLabel(i.preparationStatus)}${i.note ? ' · ' + esc(i.note) : ''}</span></td><td>${i.quantity}</td><td>${money(i.lineTotal)}</td></tr>`).join('')}</tbody></table>${orderAuditHtml(order)}<div class="detail-bottom"><span>Tổng cộng</span><span>${money(order.total)}</span></div>${order.cancelReason ? `<p class="audit-entry">Lý do hủy: ${esc(order.cancelReason)}</p>` : ''}${order.payment ? `<p class="payment-status">Đã thu ${money(order.payment.amount)} · ${order.payment.method === 'Cash' ? 'Tiền mặt' : 'Chuyển khoản'} · ${dateTime(order.payment.paidAt)}</p>` : ''}<div class="receipt-actions">${order.status === 'Paid' && onReceipt ? `<button id="detail-receipt" type="button" class="btn primary">${icon('print')}Xem hóa đơn</button>` : order.status === 'Open' && onOpen ? `<button id="detail-open" type="button" class="btn primary">Mở đơn bán hàng${icon('arrow')}</button>` : ''}</div>`, null, { wide: true });
+  if(context)dialog.querySelectorAll('[data-action=view-cancellation]').forEach(b=>b.onclick=()=>showCancellationDetail(Number(b.dataset.id),context));
+  if (dialog.querySelector('#detail-open')) dialog.querySelector('#detail-open').onclick = () => { dialog.close(); onOpen(order.id); };
+  if (dialog.querySelector('#detail-receipt')) dialog.querySelector('#detail-receipt').onclick = () => onReceipt(order.id);
+}

@@ -1,0 +1,572 @@
+{
+  "ingredients": [
+    {
+      "name": "Cà phê rang xay",
+      "unit": "g",
+      "quantity": 10000,
+      "reorderLevel": 1000,
+      "unitCost": 250
+    },
+    {
+      "name": "Sữa đặc nguyên liệu",
+      "unit": "ml",
+      "quantity": 10000,
+      "reorderLevel": 1000,
+      "unitCost": 50
+    },
+    {
+      "name": "Sữa tươi",
+      "unit": "ml",
+      "quantity": 20000,
+      "reorderLevel": 2000,
+      "unitCost": 35
+    },
+    {
+      "name": "Đường cát",
+      "unit": "g",
+      "quantity": 10000,
+      "reorderLevel": 1000,
+      "unitCost": 25
+    },
+    {
+      "name": "Trà đen",
+      "unit": "g",
+      "quantity": 3000,
+      "reorderLevel": 300,
+      "unitCost": 200
+    },
+    {
+      "name": "Trà lài",
+      "unit": "g",
+      "quantity": 3000,
+      "reorderLevel": 300,
+      "unitCost": 200
+    },
+    {
+      "name": "Đào ngâm",
+      "unit": "g",
+      "quantity": 5000,
+      "reorderLevel": 500,
+      "unitCost": 100
+    },
+    {
+      "name": "Siro đào",
+      "unit": "ml",
+      "quantity": 5000,
+      "reorderLevel": 500,
+      "unitCost": 80
+    },
+    {
+      "name": "Vải ngâm",
+      "unit": "g",
+      "quantity": 5000,
+      "reorderLevel": 500,
+      "unitCost": 100
+    },
+    {
+      "name": "Siro vải",
+      "unit": "ml",
+      "quantity": 5000,
+      "reorderLevel": 500,
+      "unitCost": 80
+    },
+    {
+      "name": "Chanh tươi",
+      "unit": "g",
+      "quantity": 10000,
+      "reorderLevel": 1000,
+      "unitCost": 30
+    },
+    {
+      "name": "Bột kem béo",
+      "unit": "g",
+      "quantity": 5000,
+      "reorderLevel": 500,
+      "unitCost": 100
+    },
+    {
+      "name": "Bột matcha",
+      "unit": "g",
+      "quantity": 2000,
+      "reorderLevel": 200,
+      "unitCost": 500
+    },
+    {
+      "name": "Bột cacao",
+      "unit": "g",
+      "quantity": 3000,
+      "reorderLevel": 300,
+      "unitCost": 250
+    },
+    {
+      "name": "Kem whipping",
+      "unit": "ml",
+      "quantity": 5000,
+      "reorderLevel": 500,
+      "unitCost": 120
+    },
+    {
+      "name": "Cam tươi",
+      "unit": "g",
+      "quantity": 20000,
+      "reorderLevel": 2000,
+      "unitCost": 35
+    },
+    {
+      "name": "Dưa hấu",
+      "unit": "g",
+      "quantity": 20000,
+      "reorderLevel": 2000,
+      "unitCost": 15
+    },
+    {
+      "name": "Trân châu chín",
+      "unit": "g",
+      "quantity": 5000,
+      "reorderLevel": 500,
+      "unitCost": 40
+    },
+    {
+      "name": "Khăn lạnh đóng gói",
+      "unit": "cái",
+      "quantity": 500,
+      "reorderLevel": 50,
+      "unitCost": 1000
+    },
+    {
+      "name": "Kem muối",
+      "unit": "ml",
+      "quantity": 3000,
+      "reorderLevel": 300,
+      "unitCost": 100
+    },
+    {
+      "name": "Siro caramel",
+      "unit": "ml",
+      "quantity": 3000,
+      "reorderLevel": 300,
+      "unitCost": 100
+    },
+    {
+      "name": "Mật ong",
+      "unit": "ml",
+      "quantity": 3000,
+      "reorderLevel": 300,
+      "unitCost": 150
+    },
+    {
+      "name": "Táo tươi",
+      "unit": "g",
+      "quantity": 15000,
+      "reorderLevel": 1500,
+      "unitCost": 45
+    },
+    {
+      "name": "Cà rốt",
+      "unit": "g",
+      "quantity": 15000,
+      "reorderLevel": 1500,
+      "unitCost": 20
+    },
+    {
+      "name": "Dâu đông lạnh",
+      "unit": "g",
+      "quantity": 10000,
+      "reorderLevel": 1000,
+      "unitCost": 70
+    },
+    {
+      "name": "Chuối",
+      "unit": "g",
+      "quantity": 10000,
+      "reorderLevel": 1000,
+      "unitCost": 20
+    },
+    {
+      "name": "Xoài",
+      "unit": "g",
+      "quantity": 10000,
+      "reorderLevel": 1000,
+      "unitCost": 35
+    },
+    {
+      "name": "Sữa chua hộp",
+      "unit": "hộp",
+      "quantity": 200,
+      "reorderLevel": 20,
+      "unitCost": 6000
+    },
+    {
+      "name": "Bánh croissant thành phẩm",
+      "unit": "cái",
+      "quantity": 100,
+      "reorderLevel": 10,
+      "unitCost": 15000
+    },
+    {
+      "name": "Bánh tiramisu thành phẩm",
+      "unit": "phần",
+      "quantity": 100,
+      "reorderLevel": 10,
+      "unitCost": 25000
+    },
+    {
+      "name": "Nước suối đóng chai",
+      "unit": "chai",
+      "quantity": 200,
+      "reorderLevel": 20,
+      "unitCost": 4000
+    },
+    {
+      "name": "Coca đóng lon",
+      "unit": "lon",
+      "quantity": 200,
+      "reorderLevel": 20,
+      "unitCost": 7000
+    },
+    {
+      "name": "Thạch cà phê",
+      "unit": "g",
+      "quantity": 5000,
+      "reorderLevel": 500,
+      "unitCost": 35
+    }
+  ],
+  "products": [
+    {
+      "name": "Cà phê đen",
+      "category": "Cà phê",
+      "price": 25000,
+      "recipe": {
+        "Cà phê rang xay": 20,
+        "Đường cát": 15
+      }
+    },
+    {
+      "name": "Cà phê sữa",
+      "category": "Cà phê",
+      "price": 30000,
+      "recipe": {
+        "Cà phê rang xay": 20,
+        "Sữa đặc nguyên liệu": 30
+      }
+    },
+    {
+      "name": "Bạc xỉu",
+      "category": "Cà phê",
+      "price": 32000,
+      "recipe": {
+        "Cà phê rang xay": 10,
+        "Sữa đặc nguyên liệu": 25,
+        "Sữa tươi": 100
+      }
+    },
+    {
+      "name": "Americano",
+      "category": "Cà phê",
+      "price": 35000,
+      "recipe": {
+        "Cà phê rang xay": 18
+      }
+    },
+    {
+      "name": "Latte",
+      "category": "Cà phê",
+      "price": 45000,
+      "recipe": {
+        "Cà phê rang xay": 18,
+        "Sữa tươi": 180
+      }
+    },
+    {
+      "name": "Cà phê muối",
+      "category": "Cà phê",
+      "price": 35000,
+      "recipe": {
+        "Cà phê rang xay": 20,
+        "Sữa đặc nguyên liệu": 25,
+        "Kem muối": 40
+      }
+    },
+    {
+      "name": "Cappuccino",
+      "category": "Cà phê",
+      "price": 45000,
+      "recipe": {
+        "Cà phê rang xay": 18,
+        "Sữa tươi": 150,
+        "Bột cacao": 2
+      }
+    },
+    {
+      "name": "Caramel latte",
+      "category": "Cà phê",
+      "price": 49000,
+      "recipe": {
+        "Cà phê rang xay": 18,
+        "Sữa tươi": 150,
+        "Siro caramel": 20
+      }
+    },
+    {
+      "name": "Trà đào",
+      "category": "Trà",
+      "price": 35000,
+      "recipe": {
+        "Trà đen": 8,
+        "Đào ngâm": 50,
+        "Siro đào": 25,
+        "Đường cát": 10
+      }
+    },
+    {
+      "name": "Trà vải",
+      "category": "Trà",
+      "price": 35000,
+      "recipe": {
+        "Trà lài": 8,
+        "Vải ngâm": 50,
+        "Siro vải": 25,
+        "Đường cát": 10
+      }
+    },
+    {
+      "name": "Trà chanh",
+      "category": "Trà",
+      "price": 25000,
+      "recipe": {
+        "Trà lài": 8,
+        "Chanh tươi": 30,
+        "Đường cát": 25
+      }
+    },
+    {
+      "name": "Trà sữa truyền thống",
+      "category": "Trà",
+      "price": 35000,
+      "recipe": {
+        "Trà đen": 10,
+        "Bột kem béo": 30,
+        "Sữa đặc nguyên liệu": 20,
+        "Đường cát": 15
+      }
+    },
+    {
+      "name": "Trà chanh mật ong",
+      "category": "Trà",
+      "price": 35000,
+      "recipe": {
+        "Trà lài": 8,
+        "Chanh tươi": 30,
+        "Mật ong": 25
+      }
+    },
+    {
+      "name": "Matcha đá xay",
+      "category": "Đá xay",
+      "price": 45000,
+      "recipe": {
+        "Bột matcha": 8,
+        "Sữa tươi": 100,
+        "Sữa đặc nguyên liệu": 25,
+        "Kem whipping": 30
+      }
+    },
+    {
+      "name": "Chocolate đá xay",
+      "category": "Đá xay",
+      "price": 45000,
+      "recipe": {
+        "Bột cacao": 20,
+        "Sữa tươi": 100,
+        "Sữa đặc nguyên liệu": 25,
+        "Kem whipping": 30
+      }
+    },
+    {
+      "name": "Cà phê đá xay",
+      "category": "Đá xay",
+      "price": 45000,
+      "recipe": {
+        "Cà phê rang xay": 18,
+        "Sữa tươi": 80,
+        "Sữa đặc nguyên liệu": 25,
+        "Kem whipping": 30
+      }
+    },
+    {
+      "name": "Dâu đá xay",
+      "category": "Đá xay",
+      "price": 45000,
+      "recipe": {
+        "Dâu đông lạnh": 100,
+        "Sữa tươi": 100,
+        "Sữa đặc nguyên liệu": 25,
+        "Kem whipping": 30
+      }
+    },
+    {
+      "name": "Nước cam",
+      "category": "Nước trái cây",
+      "price": 35000,
+      "recipe": {
+        "Cam tươi": 350,
+        "Đường cát": 15
+      }
+    },
+    {
+      "name": "Nước chanh",
+      "category": "Nước trái cây",
+      "price": 25000,
+      "recipe": {
+        "Chanh tươi": 60,
+        "Đường cát": 30
+      }
+    },
+    {
+      "name": "Nước ép dưa hấu",
+      "category": "Nước trái cây",
+      "price": 30000,
+      "recipe": {
+        "Dưa hấu": 300
+      }
+    },
+    {
+      "name": "Nước ép táo",
+      "category": "Nước trái cây",
+      "price": 40000,
+      "recipe": {
+        "Táo tươi": 300
+      }
+    },
+    {
+      "name": "Nước ép cà rốt",
+      "category": "Nước trái cây",
+      "price": 30000,
+      "recipe": {
+        "Cà rốt": 300,
+        "Đường cát": 10
+      }
+    },
+    {
+      "name": "Sinh tố xoài",
+      "category": "Sinh tố / Sữa chua",
+      "price": 40000,
+      "recipe": {
+        "Xoài": 180,
+        "Sữa tươi": 60,
+        "Sữa đặc nguyên liệu": 30
+      }
+    },
+    {
+      "name": "Sinh tố chuối",
+      "category": "Sinh tố / Sữa chua",
+      "price": 35000,
+      "recipe": {
+        "Chuối": 150,
+        "Sữa tươi": 100,
+        "Sữa đặc nguyên liệu": 20
+      }
+    },
+    {
+      "name": "Sữa chua dâu",
+      "category": "Sinh tố / Sữa chua",
+      "price": 40000,
+      "recipe": {
+        "Sữa chua hộp": 1,
+        "Dâu đông lạnh": 80,
+        "Sữa đặc nguyên liệu": 20
+      }
+    },
+    {
+      "name": "Sữa chua đánh đá",
+      "category": "Sinh tố / Sữa chua",
+      "price": 30000,
+      "recipe": {
+        "Sữa chua hộp": 1,
+        "Sữa đặc nguyên liệu": 25
+      }
+    },
+    {
+      "name": "Bánh croissant",
+      "category": "Bánh ngọt",
+      "price": 30000,
+      "requiresPreparation": false,
+      "recipe": {
+        "Bánh croissant thành phẩm": 1
+      }
+    },
+    {
+      "name": "Bánh tiramisu",
+      "category": "Bánh ngọt",
+      "price": 45000,
+      "requiresPreparation": false,
+      "recipe": {
+        "Bánh tiramisu thành phẩm": 1
+      }
+    },
+    {
+      "name": "Nước suối",
+      "category": "Đồ uống đóng chai",
+      "price": 10000,
+      "requiresPreparation": false,
+      "recipe": {
+        "Nước suối đóng chai": 1
+      }
+    },
+    {
+      "name": "Coca-Cola",
+      "category": "Đồ uống đóng chai",
+      "price": 20000,
+      "requiresPreparation": false,
+      "recipe": {
+        "Coca đóng lon": 1
+      }
+    },
+    {
+      "name": "Sữa đặc",
+      "category": "Món thêm",
+      "price": 5000,
+      "requiresPreparation": false,
+      "recipe": {
+        "Sữa đặc nguyên liệu": 20
+      }
+    },
+    {
+      "name": "Trân châu",
+      "category": "Món thêm",
+      "price": 10000,
+      "requiresPreparation": false,
+      "recipe": {
+        "Trân châu chín": 50
+      }
+    },
+    {
+      "name": "Khăn lạnh",
+      "category": "Món thêm",
+      "price": 2000,
+      "requiresPreparation": false,
+      "recipe": {
+        "Khăn lạnh đóng gói": 1
+      }
+    },
+    {
+      "name": "Thạch cà phê thêm",
+      "category": "Món thêm",
+      "price": 10000,
+      "requiresPreparation": false,
+      "recipe": {
+        "Thạch cà phê": 50
+      }
+    },
+    {
+      "name": "Kem muối thêm",
+      "category": "Món thêm",
+      "price": 10000,
+      "requiresPreparation": false,
+      "recipe": {
+        "Kem muối": 30
+      }
+    }
+  ]
+}
